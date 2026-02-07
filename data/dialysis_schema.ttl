@@ -1,0 +1,40 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dialysis: <http://example.org/dialysis#> .
+
+dialysis:Patient a owl:Class ;
+    rdfs:label "Patient" ;
+    rdfs:comment "A patient undergoing dialysis treatment" .
+
+dialysis:DialysisSession a owl:Class ;
+    rdfs:label "DialysisSession" ;
+    rdfs:comment "A single dialysis session" .
+
+dialysis:LabResult a owl:Class ;
+    rdfs:label "LabResult" ;
+    rdfs:comment "Laboratory test result" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty dialysis:potassiumLevel ;
+        owl:someValuesFrom xsd:float ] .
+
+dialysis:potassiumLevel a owl:DatatypeProperty ;
+    rdfs:label "potassiumLevel" ;
+    rdfs:domain dialysis:LabResult ;
+    rdfs:range xsd:float ;
+    rdfs:comment "Serum potassium level in mEq/L" .
+
+dialysis:RiskAlert a owl:Class ;
+    rdfs:label "RiskAlert" ;
+    rdfs:comment "Alert indicating elevated risk (e.g. hyperkalemia)" .
+
+dialysis:hasLabResult a owl:ObjectProperty ;
+    rdfs:label "hasLabResult" ;
+    rdfs:domain dialysis:Patient ;
+    rdfs:range dialysis:LabResult .
+
+dialysis:hasSession a owl:ObjectProperty ;
+    rdfs:label "hasSession" ;
+    rdfs:domain dialysis:Patient ;
+    rdfs:range dialysis:DialysisSession .
